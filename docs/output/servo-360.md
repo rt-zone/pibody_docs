@@ -6,7 +6,7 @@ lesson_id: 63
 blockly_lesson_id: 612
 category: output
 interface: PWM
-ports: [8, 9]
+ports: [8, 9, 12]
 prompt_note: "continuous-rotation servo: angle(90) stops, 0/180 spin at full speed either way"
 ---
 # Servo 360
@@ -21,7 +21,7 @@ To create a Servo object call `Servo(pin)`.
 
 **Args:**
 
-- `pin (int)` - pin port (8 or 9)
+- `pin (int)` - pin port (8, 9 or 12)
 
 **Returns:**
     Return a `Servo` object for *pin*.
@@ -61,7 +61,7 @@ wheel.angle(90)
 ### `.off()`
 Stop sending pulses — the servo stops. The last value is kept: `.angle()` still returns it.
 
-Servos on pins **8 and 9 share one PWM unit**, so `.off()` on one of them stops both.
+Servos on pins **8 and 9 share one PWM unit**, so `.off()` on one of them stops both. Pin **12** has its own unit.
 
 ```python
 wheel.off()
